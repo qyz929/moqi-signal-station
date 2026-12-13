@@ -222,8 +222,20 @@ async function join(){
   $("joinBtn").disabled=true;
   setConnection("正在加入…");
   try{
-    const result=await api("/api/join",{roomKey,nickname});
-    uid=result.uid;
+    const identityKey = "moqi_uid_" + roomKey + "_" + nickname;
+const savedUid = localStorage.getItem(identityKey) || "";
+
+const result = await api("/api/join", {
+  roomKey,
+  nickname,
+  uid: savedUid
+});
+
+uid = result.uid;
+
+if (uid) {
+  localStorage.setItem(identityKey, uid);
+}
     if(!uid)throw new Error("加入成功但服务器没有返回成员编号，请检查云函数返回值。");
     normalizeState(result);
     $("welcome").textContent=`你好，${nickname}`;
