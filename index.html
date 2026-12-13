@@ -27,167 +27,246 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">✦</div><div><b>心晴补给 · 默契信号站</b><small>用动作传递心情，用理解连接彼此</small></div></div>
-    <div class="status" id="connection">● 等待连接</div>
-  </header>
-  <section class="hero"><div class="eyebrow">SILENT SIGNAL STATION</div><h1>默契信号站</h1><p>不说话，也能传递心情吗？</p></section>
-
-  <section class="panel login" id="loginPanel">
-    <h2>加入活动房间</h2>
-    <p class="sub">输入昵称和现场统一的房间号。进入同一房间的参与者将共享抽卡记录。</p>
-    <div class="fields">
-      <div class="field"><label for="nickname">你的昵称</label><input id="nickname" maxlength="12" placeholder="例如：小蓝"></div>
-      <div class="field"><label for="room">活动房间号</label><input id="room" maxlength="20" placeholder="例如：LAN TIAN 01" value="LANTIAN01"></div>
-    </div>
-    <button class="primary" id="joinBtn">进入默契信号站</button>
-    <p class="notice">无需注册账号。昵称仅用于房间内显示；请所有参与者使用相同的房间号。</p>
-  </section>
-
-  <section id="homePanel" class="hidden">
-    <div class="roombar"><div class="roommeta"><strong id="welcome"></strong><span id="roomLabel"></span></div><button class="quiet" id="leaveBtn">退出房间</button></div>
-    <div class="branches">
-      <article class="branch emotion"><div class="tag">BRANCH 01 · EMOTION</div><h2>情绪卡</h2><p>用表情、神态和肢体动作，传递一种情绪。看看最后一位能不能猜中。</p><div class="count" id="emotionCount">已抽取 0 / 12 张</div><button id="emotionBtn">进入情绪卡支线 →</button></article>
-      <article class="branch scene"><div class="tag">BRANCH 02 · SCENARIO</div><h2>情景卡</h2><p>演绎一件熟悉的校园日常，让队友通过动作猜猜发生了什么。</p><div class="count" id="sceneCount">已抽取 0 / 10 张</div><button id="sceneBtn">进入情景卡支线 →</button></article>
-    </div>
-    <p class="notice">同一房间内，每条支线独立抽取；已被抽走的卡片不会再次出现。</p>
-  </section>
-
-  <section id="playPanel" class="play hidden">
-    <button class="back" id="backBtn">← 返回支线选择</button>
-    <div class="playhead"><h2 id="branchTitle">情绪卡</h2><span class="pill" id="progress">已抽取 0 / 12</span></div>
-    <article class="card" id="card">
-      <div class="symbol" id="symbol">☁</div><h3 id="cardTitle">准备好了吗？</h3><div class="under"></div><p class="desc" id="cardDesc">点击下方按钮，抽取一张卡片。</p><span class="code" id="cardCode">MOQI</span>
-    </article>
-    <div class="drawrow"><button class="draw" id="drawBtn">抽一张卡</button></div>
-    <p class="hint" id="drawHint">抽卡后，卡片将对本房间所有参与者生效，不会重复抽取。</p>
-    <div class="people"><div class="peoplehead"><span>当前房间参与者</span><span id="peopleCount">0 人在线</span></div><div class="chips" id="peopleList"></div></div>
-  </section>
-  <p class="notice">活动提示：禁止说话、写字或使用手机传递卡片内容；请通过表情和动作完成接力。</p>
+<header class="top">
+<div class="brand"><div class="logo">✦</div><div><b>心晴补给 · 默契信号站</b><small>用动作传递心情，用理解连接彼此</small></div></div>
+<div class="status" id="connection">● 等待连接</div>
+</header>
+<section class="hero"><div class="eyebrow">SILENT SIGNAL STATION</div><h1>默契信号站</h1><p>不说话，也能传递心情吗？</p></section>
+<section class="panel login" id="loginPanel">
+<h2>加入活动房间</h2>
+<p class="sub">输入昵称和现场统一的房间号。进入同一房间的参与者将共享抽卡记录。</p>
+<div class="fields">
+<div class="field"><label for="nickname">你的昵称</label><input id="nickname" maxlength="12" placeholder="例如：小蓝"></div>
+<div class="field"><label for="room">活动房间号</label><input id="room" maxlength="20" placeholder="例如：LANTIAN01" value="LANTIAN01"></div>
+</div>
+<button class="primary" id="joinBtn">进入默契信号站</button>
+<p class="notice">无需注册账号。昵称仅用于房间内显示；请所有参与者使用相同的房间号。</p>
+</section>
+<section id="homePanel" class="hidden">
+<div class="roombar"><div class="roommeta"><strong id="welcome"></strong><span id="roomLabel"></span></div><button class="quiet" id="leaveBtn">退出房间</button></div>
+<div class="branches">
+<article class="branch emotion"><div class="tag">BRANCH 01 · EMOTION</div><h2>情绪卡</h2><p>用表情、神态和肢体动作，传递一种情绪。看看最后一位能不能猜中。</p><div class="count" id="emotionCount">已抽取 0 / 12 张</div><button id="emotionBtn">进入情绪卡支线 →</button></article>
+<article class="branch scene"><div class="tag">BRANCH 02 · SCENARIO</div><h2>情景卡</h2><p>演绎一件熟悉的校园日常，让队友通过动作猜猜发生了什么。</p><div class="count" id="sceneCount">已抽取 0 / 10 张</div><button id="sceneBtn">进入情景卡支线 →</button></article>
+</div>
+<p class="notice">同一房间内，每条支线独立抽取；已被抽走的卡片不会再次出现。</p>
+</section>
+<section id="playPanel" class="play hidden">
+<button class="back" id="backBtn">← 返回支线选择</button>
+<div class="playhead"><h2 id="branchTitle">情绪卡</h2><span class="pill" id="progress">已抽取 0 / 12</span></div>
+<article class="card" id="card">
+<div class="symbol" id="symbol">☁</div><h3 id="cardTitle">准备好了吗？</h3><div class="under"></div><p class="desc" id="cardDesc">点击下方按钮，抽取一张卡片。</p><span class="code" id="cardCode">MOQI</span>
+</article>
+<div class="drawrow"><button class="draw" id="drawBtn">抽一张卡</button></div>
+<p class="hint" id="drawHint">抽卡后，卡片将对本房间所有参与者生效，不会重复抽取。</p>
+<div class="people"><div class="peoplehead"><span>当前房间参与者</span><span id="peopleCount">0 人在线</span></div><div class="chips" id="peopleList"></div></div>
+</section>
+<p class="notice">活动提示：禁止说话、写字或使用手机传递卡片内容；请通过表情和动作完成接力。</p>
 </div>
 <div id="toast" class="toast hidden"></div>
 
-<!-- Firebase 接入：部署前在此处填入 Firebase 项目的 Web App 配置 -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getDatabase, ref, set, onValue, runTransaction, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDmfSN5BZPtceLE9_Ryz1NjUuWj9zZ3DmU",
-  authDomain: "moqi-signal-station.firebaseapp.com",
-  databaseURL: "https://moqi-signal-station-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "moqi-signal-station",
-  storageBucket: "moqi-signal-station.firebasestorage.app",
-  messagingSenderId: "762725184450",
-  appId: "1:762725184450:web:43effa9f1f50552923dc5b"
-};
-
+<script>
+"use strict";
+const API_BASE = "https://dreadful-smelt-d3g31ibr134522f6a-1558645401.ap-shanghai.app.tcloudbase.com";
 const emotionCards = [
- ["欣喜若狂","E-01"],["尴尬到抠地","E-02"],["气急败坏","E-03"],["忐忑不安","E-04"],
- ["得意忘形","E-05"],["垂头丧气","E-06"],["酸成柠檬精","E-07"],["哭笑不得","E-08"],
- ["如释重负","E-09"],["惊慌失措","E-10"],["受宠若惊","E-11"],["左右为难","E-12"]
+["欣喜若狂","E-01"],["尴尬到抠地","E-02"],["气急败坏","E-03"],["忐忑不安","E-04"],
+["得意忘形","E-05"],["垂头丧气","E-06"],["酸成柠檬精","E-07"],["哭笑不得","E-08"],
+["如释重负","E-09"],["惊慌失措","E-10"],["受宠若惊","E-11"],["左右为难","E-12"]
 ].map(([title,code])=>({title,code,desc:""}));
 const sceneCards = [
- ["撤回已经来不及了","在班级群发错消息，发现已经超过两分钟，无法撤回。","S-01"],
- ["假装听懂了","老师讲完一大段内容，所有人都点头，只有自己一脸茫然。","S-02"],
- ["早八灵魂出窍","闹钟响了五次，终于挣扎起床，却发现马上要迟到了。","S-03"],
- ["社恐被迫营业","第一次参加社团活动，突然被要求上台自我介绍。","S-04"],
- ["消息已读不回","给朋友发了消息，对方已读却迟迟没有回复，你开始反复查看手机。","S-05"],
- ["室友作息大不同","自己准备睡觉了，室友却还在兴奋地打游戏，你想提醒又不好意思开口。","S-06"],
- ["群聊里的沉默时刻","在群里提出一个问题，过了很久都没人回应，你开始怀疑是不是自己说错了什么。","S-07"],
- ["课堂点名突然袭击","正在走神，老师突然点名让你回答问题，你赶紧站起来却不知道该说什么。","S-08"],
- ["DDL前疯狂赶工","作业截止时间马上到了，发现自己还有一大半没完成，开始疯狂敲键盘、赶进度。","S-09"],
- ["抢课大战","心仪的课程马上开始选课，盯着屏幕倒计时，时间一到疯狂点击，却发现名额已满。","S-10"]
+["撤回已经来不及了","在班级群发错消息，发现已经超过两分钟，无法撤回。","S-01"],
+["假装听懂了","老师讲完一大段内容，所有人都点头，只有自己一脸茫然。","S-02"],
+["早八灵魂出窍","闹钟响了五次，终于挣扎起床，却发现马上要迟到了。","S-03"],
+["社恐被迫营业","第一次参加社团活动，突然被要求上台自我介绍。","S-04"],
+["消息已读不回","给朋友发了消息，对方已读却迟迟没有回复，你开始反复查看手机。","S-05"],
+["室友作息大不同","自己准备睡觉了，室友却还在兴奋地打游戏，你想提醒又不好意思开口。","S-06"],
+["群聊里的沉默时刻","在群里提出一个问题，过了很久都没人回应，你开始怀疑是不是自己说错了什么。","S-07"],
+["课堂点名突然袭击","正在走神，老师突然点名让你回答问题，你赶紧站起来却不知道该说什么。","S-08"],
+["DDL前疯狂赶工","作业截止时间马上到了，发现自己还有一大半没完成，开始疯狂敲键盘、赶进度。","S-09"],
+["抢课大战","心仪的课程马上开始选课，盯着屏幕倒计时，时间一到疯狂点击，却发现名额已满。","S-10"]
 ].map(([title,desc,code])=>({title,desc,code}));
 
-let app,auth,db,uid="",roomKey="",nickname="",activeBranch="";
-let unsubDeck=null,unsubMembers=null,deckState={emotion:{drawn:[]},scene:{drawn:[]}};
+let uid="",roomKey="",nickname="",activeBranch="";
+let deckState={emotion:{drawn:[]},scene:{drawn:[]}};
+let pollTimer=null,heartbeatTimer=null,toastTimer=null,leaving=false;
 const $=id=>document.getElementById(id);
-const configured=!firebaseConfig.apiKey.startsWith("YOUR_") && !firebaseConfig.projectId.startsWith("YOUR_");
-function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
-function setConnection(s){$("connection").textContent="● "+s}
-function cleanRoom(s){return s.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,20)}
-function cardsFor(branch){return branch==="emotion"?emotionCards:sceneCards}
-function deckPath(branch){return `rooms/${roomKey}/decks/${branch}`}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2800);}
+function setConnection(s){$("connection").textContent="● "+s;}
+function cleanRoom(s){return s.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,20);}
+function cardsFor(branch){return branch==="emotion"?emotionCards:sceneCards;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function api(path,data){
+  const response=await fetch(API_BASE+path,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+  let result;
+  try{result=await response.json();}catch(_){throw new Error("服务器返回了无法识别的内容（HTTP "+response.status+"）");}
+  if(!response.ok||result.ok===false)throw new Error(result.message||("请求失败（HTTP "+response.status+"）"));
+  return result;
+}
+function normalizeState(result){
+  const state=result.state||result.data||result;
+  const decks=state.decks||{};
+  deckState={
+    emotion:{drawn:Array.isArray(decks.emotion?.drawn)?decks.emotion.drawn:[]},
+    scene:{drawn:Array.isArray(decks.scene?.drawn)?decks.scene.drawn:[]}
+  };
+  renderPeople(state.members||{});
+  updateCounts();
+  if(activeBranch){
+    const drawn=deckState[activeBranch].drawn;
+    const latest=drawn.length?cardsFor(activeBranch).find(c=>c.code===drawn[drawn.length-1]):null;
+    if(latest)renderCard(activeBranch,latest);
+  }
+}
+function renderPeople(members){
+  let list=[];
+  if(Array.isArray(members))list=members;
+  else list=Object.values(members||{});
+  $("peopleCount").textContent=`${list.length} 人在线`;
+  $("peopleList").innerHTML=list.map(m=>`<span class="chip">${escapeHtml(m.name||"参与者")}</span>`).join("");
+}
 function updateCounts(){
- const e=deckState.emotion.drawn.length,s=deckState.scene.drawn.length;
- $("emotionCount").textContent=`已抽取 ${e} / ${emotionCards.length} 张`;
- $("sceneCount").textContent=`已抽取 ${s} / ${sceneCards.length} 张`;
- if(activeBranch){const total=cardsFor(activeBranch).length,n=deckState[activeBranch].drawn.length;$("progress").textContent=`已抽取 ${n} / ${total}`;$("drawBtn").disabled=n>=total;$("drawBtn").textContent=n>=total?"本支线已抽完":"再抽一张卡";}
+  const e=deckState.emotion.drawn.length,s=deckState.scene.drawn.length;
+  $("emotionCount").textContent=`已抽取 ${e} / ${emotionCards.length} 张`;
+  $("sceneCount").textContent=`已抽取 ${s} / ${sceneCards.length} 张`;
+  if(activeBranch){
+    const total=cardsFor(activeBranch).length,n=deckState[activeBranch].drawn.length;
+    $("progress").textContent=`已抽取 ${n} / ${total}`;
+    $("drawBtn").disabled=n>=total;
+    $("drawBtn").textContent=n>=total?"本支线已抽完":"再抽一张卡";
+  }
 }
 function renderCard(branch,card){
- const scene=branch==="scene";$("card").classList.toggle("scene",scene);$("card").style.borderColor=scene?"#b7d8f1":"#d7c9f1";
- $("symbol").textContent=scene?"✧":"☻";$("cardTitle").textContent=card.title;$("cardDesc").textContent=card.desc||"请用表情、神态和肢体动作，把这种情绪传递给下一位参与者。";$("cardCode").textContent=card.code;
+  const scene=branch==="scene";
+  $("card").classList.toggle("scene",scene);
+  $("symbol").textContent=scene?"✧":"☻";
+  $("cardTitle").textContent=card.title;
+  $("cardDesc").textContent=card.desc||( "请用表情、神态和肢体动作，把这种情绪传递给下一位参与者。");
+  $("cardCode").textContent=card.code;
 }
 function showBranch(branch){
- activeBranch=branch;$("homePanel").classList.add("hidden");$("playPanel").classList.remove("hidden");
- const scene=branch==="scene";$("branchTitle").textContent=scene?"情景卡":"情绪卡";$("branchTitle").style.color=scene?"#3475a5":"#51427f";$("progress").className=scene?"pill scene":"pill";
- $("drawBtn").className=scene?"draw scene":"draw";$("drawHint").textContent=scene?"请通过动作演绎卡片中的校园情境，不要说话或写字。":"请用表情、神态和肢体动作传递情绪，不要说话或写字。";
- const drawn=deckState[branch].drawn;const latest=drawn.length?cardsFor(branch).find(c=>c.code===drawn[drawn.length-1]):null;
- if(latest)renderCard(branch,latest);else{$("symbol").textContent=scene?"✧":"☻";$("cardTitle").textContent="准备好了吗？";$("cardDesc").textContent="点击下方按钮，抽取一张卡片。";$("cardCode").textContent="MOQI";}
- updateCounts();
+  activeBranch=branch;
+  $("homePanel").classList.add("hidden");$("playPanel").classList.remove("hidden");
+  const scene=branch==="scene";
+  $("branchTitle").textContent=scene?"情景卡":"情绪卡";
+  $("branchTitle").style.color=scene?"#3475a5":"#51427f";
+  $("progress").className=scene?"pill scene":"pill";
+  $("drawBtn").className=scene?"draw scene":"draw";
+  $("drawHint").textContent=scene?"请通过动作演绎卡片中的校园情境，不要说话或写字。":"请用表情、神态和肢体动作传递情绪，不要说话或写字。";
+  const drawn=deckState[branch].drawn;
+  const latest=drawn.length?cardsFor(branch).find(c=>c.code===drawn[drawn.length-1]):null;
+  if(latest)renderCard(branch,latest);
+  else{$("symbol").textContent=scene?"✧":"☻";$("cardTitle").textContent="准备好了吗？";$("cardDesc").textContent="点击下方按钮，抽取一张卡片。";$("cardCode").textContent="MOQI";}
+  updateCounts();
+}
+async function refreshState(showError=false){
+  if(!uid||!roomKey||leaving)return;
+  try{
+    const result=await api("/api/state",{roomKey,uid});
+    normalizeState(result);
+    setConnection("已连接 · "+roomKey);
+  }catch(error){
+    console.error("state:",error);
+    setConnection("同步中断");
+    if(showError)toast("同步失败："+error.message);
+  }
+}
+async function heartbeat(){
+  if(!uid||!roomKey||leaving)return;
+  try{await api("/api/heartbeat",{roomKey,uid});}
+  catch(error){console.warn("heartbeat:",error);}
+}
+function startSync(){
+  stopSync();
+  refreshState(true);
+  heartbeat();
+  pollTimer=setInterval(()=>refreshState(false),3000);
+  heartbeatTimer=setInterval(heartbeat,60000);
+}
+function stopSync(){
+  if(pollTimer)clearInterval(pollTimer);
+  if(heartbeatTimer)clearInterval(heartbeatTimer);
+  pollTimer=null;heartbeatTimer=null;
 }
 async function drawCard(){
- const btn=$("drawBtn");btn.disabled=true;btn.textContent="正在抽取…";
- try{
-  const path=ref(db,deckPath(activeBranch));const cards=cardsFor(activeBranch);
-  const result=await runTransaction(path,current=>{
-   const state=current&&Array.isArray(current.drawn)?current:{drawn:[]};
-   const available=cards.filter(c=>!state.drawn.includes(c.code));
-   if(!available.length)return state;
-   const chosen=available[Math.floor(Math.random()*available.length)];
-   return {drawn:[...state.drawn,chosen.code],updatedAt:Date.now()};
-  });
-  const drawn=result.snapshot.val()?.drawn||[];
-  const code=drawn[drawn.length-1];
-  const chosen=cards.find(c=>c.code===code);
-  if(chosen){renderCard(activeBranch,chosen);toast("抽卡成功！本房间其他参与者也会同步看到。");}
-  else toast("这条支线的卡片已经全部抽完啦。");
- }catch(e){console.error(e);toast("抽卡失败，请检查网络或数据库配置。");}
- finally{updateCounts();}
+  if(!activeBranch||!uid)return;
+  const btn=$("drawBtn");
+  btn.disabled=true;btn.textContent="正在抽取…";
+  try{
+    const result=await api("/api/draw",{roomKey,uid,branch:activeBranch});
+    if(result.card){
+      renderCard(activeBranch,result.card);
+      if(result.drawn){
+        deckState[activeBranch].drawn=Array.isArray(result.drawn)?result.drawn:deckState[activeBranch].drawn;
+      }
+      updateCounts();
+      toast("抽卡成功！本房间其他参与者也会同步看到。");
+    }else{
+      await refreshState();
+      toast("这条支线的卡片已经全部抽完啦。");
+    }
+    await refreshState();
+  }catch(error){
+    console.error("draw:",error);
+    toast("抽卡失败："+error.message);
+    await refreshState();
+  }finally{updateCounts();}
 }
-function subscribeRoom(){
- if(unsubDeck)unsubDeck();if(unsubMembers)unsubMembers();
- const decksRef=ref(db,`rooms/${roomKey}/decks`);
- unsubDeck=onValue(decksRef,snap=>{
-  const val=snap.val()||{};
-  deckState={emotion:val.emotion||{drawn:[]},scene:val.scene||{drawn:[]}};
-  updateCounts();
-  if(activeBranch){const drawn=deckState[activeBranch].drawn||[];const latest=drawn.length?cardsFor(activeBranch).find(c=>c.code===drawn[drawn.length-1]):null;if(latest)renderCard(activeBranch,latest);}
- },err=>{console.error(err);toast("无法读取房间数据，请检查数据库规则。");});
- const membersRef=ref(db,`rooms/${roomKey}/members`);
- unsubMembers=onValue(membersRef,snap=>{
-  const members=Object.values(snap.val()||{});$("peopleCount").textContent=`${members.length} 人在线`;
-  $("peopleList").innerHTML=members.map(m=>`<span class="chip">${escapeHtml(m.name||"参与者")}</span>`).join("");
- });
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function join(){
- if(!configured){toast("网站还未连接 Firebase，请先按部署说明填写配置。");return;}
- nickname=$("nickname").value.trim().slice(0,12)||"参与者";roomKey=cleanRoom($("room").value);
- if(!roomKey){toast("请填写房间号");return;}
- $("joinBtn").disabled=true;
- try{
-  if(!uid){const cred=await signInAnonymously(auth);uid=cred.user.uid;}
-  const memberRef=ref(db,`rooms/${roomKey}/members/${uid}`);
-  await set(memberRef,{name:nickname,joinedAt:serverTimestamp()});
-  onDisconnect(memberRef).remove();
-  $("welcome").textContent=`你好，${nickname}`;$("roomLabel").textContent=`房间：${roomKey}`;
-  $("loginPanel").classList.add("hidden");$("homePanel").classList.remove("hidden");$("playPanel").classList.add("hidden");
-  subscribeRoom();setConnection("已连接 · "+roomKey);
- }catch(e){console.error(e);toast("加入失败，请检查 Firebase 配置和数据库规则。");}
- finally{$("joinBtn").disabled=false;}
+  nickname=$("nickname").value.trim().slice(0,12)||"参与者";
+  roomKey=cleanRoom($("room").value);
+  if(!roomKey){toast("请填写房间号");return;}
+  $("joinBtn").disabled=true;
+  setConnection("正在加入…");
+  try{
+    const result=await api("/api/join",{roomKey,nickname});
+    uid=result.uid;
+    if(!uid)throw new Error("加入成功但服务器没有返回成员编号，请检查云函数返回值。");
+    normalizeState(result);
+    $("welcome").textContent=`你好，${nickname}`;
+    $("roomLabel").textContent=`房间：${roomKey}`;
+    $("loginPanel").classList.add("hidden");
+    $("homePanel").classList.remove("hidden");
+    $("playPanel").classList.add("hidden");
+    leaving=false;
+    setConnection("已连接 · "+roomKey);
+    startSync();
+    toast("加入房间成功！");
+  }catch(error){
+    console.error("join:",error);
+    setConnection("连接失败");
+    toast("加入失败："+error.message);
+  }finally{$("joinBtn").disabled=false;}
 }
-function leave(){
- if(unsubDeck)unsubDeck();if(unsubMembers)unsubMembers();activeBranch="";
- $("homePanel").classList.add("hidden");$("playPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");setConnection("已退出房间");
+async function leave(){
+  if(!uid||!roomKey)return;
+  leaving=true;stopSync();
+  const oldRoom=roomKey,oldUid=uid;
+  try{await api("/api/leave",{roomKey:oldRoom,uid:oldUid});}
+  catch(error){console.warn("leave:",error);}
+  uid="";roomKey="";activeBranch="";
+  deckState={emotion:{drawn:[]},scene:{drawn:[]}};
+  $("homePanel").classList.add("hidden");
+  $("playPanel").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+  $("peopleCount").textContent="0 人在线";$("peopleList").innerHTML="";
+  setConnection("已退出房间");
+  leaving=false;
 }
-$("joinBtn").addEventListener("click",join);$("emotionBtn").addEventListener("click",()=>showBranch("emotion"));$("sceneBtn").addEventListener("click",()=>showBranch("scene"));$("drawBtn").addEventListener("click",drawCard);$("backBtn").addEventListener("click",()=>{$("playPanel").classList.add("hidden");$("homePanel").classList.remove("hidden");activeBranch="";});$("leaveBtn").addEventListener("click",leave);
-if(configured){
- try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);onAuthStateChanged(auth,user=>{if(user)uid=user.uid;});setConnection("服务已就绪");}
- catch(e){console.error(e);setConnection("配置错误");}
-}else{setConnection("待配置数据库");}
+$("joinBtn").addEventListener("click",join);
+$("emotionBtn").addEventListener("click",()=>showBranch("emotion"));
+$("sceneBtn").addEventListener("click",()=>showBranch("scene"));
+$("drawBtn").addEventListener("click",drawCard);
+$("backBtn").addEventListener("click",()=>{$("playPanel").classList.add("hidden");$("homePanel").classList.remove("hidden");activeBranch="";});
+$("leaveBtn").addEventListener("click",leave);
+$("room").addEventListener("keydown",e=>{if(e.key==="Enter")join();});
+$("nickname").addEventListener("keydown",e=>{if(e.key==="Enter")join();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&uid){refreshState();heartbeat();}});
+window.addEventListener("beforeunload",()=>{stopSync();});
+setConnection("服务已就绪");
 </script>
 </body>
 </html>
