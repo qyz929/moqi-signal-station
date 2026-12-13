@@ -34,7 +34,7 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 <section class="hero"><div class="eyebrow">SILENT SIGNAL STATION</div><h1>默契信号站</h1><p>不说话，也能传递心情吗？</p></section>
 <section class="panel login" id="loginPanel">
 <h2>加入活动房间</h2>
-<p class="sub">输入昵称和现场统一的房间号。进入同一房间的参与者将共享抽卡记录。</p>
+<p class="sub">输入昵称和现场统一的房间号。同一房间共享卡池，已抽取的卡不会重复；每个人只看到自己的抽卡结果。</p>
 <div class="fields">
 <div class="field"><label for="nickname">你的昵称</label><input id="nickname" maxlength="12" placeholder="例如：小蓝"></div>
 <div class="field"><label for="room">活动房间号</label><input id="room" maxlength="20" placeholder="例如：LANTIAN01" value="LANTIAN01"></div>
@@ -57,7 +57,7 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 <div class="symbol" id="symbol">☁</div><h3 id="cardTitle">准备好了吗？</h3><div class="under"></div><p class="desc" id="cardDesc">点击下方按钮，抽取一张卡片。</p><span class="code" id="cardCode">MOQI</span>
 </article>
 <div class="drawrow"><button class="draw" id="drawBtn">抽一张卡</button></div>
-<p class="hint" id="drawHint">抽卡后，卡片将对本房间所有参与者生效，不会重复抽取。</p>
+<p class="hint" id="drawHint">同一房间共享卡池，已抽取的卡不会重复；你的抽卡结果仅自己可见。</p>
 <div class="people"><div class="peoplehead"><span>当前房间参与者</span><span id="peopleCount">0 人在线</span></div><div class="chips" id="peopleList"></div></div>
 </section>
 <p class="notice">活动提示：禁止说话、写字或使用手机传递卡片内容；请通过表情和动作完成接力。</p>
@@ -203,7 +203,7 @@ async function drawCard(){
         deckState[activeBranch].drawn=Array.isArray(result.drawn)?result.drawn:deckState[activeBranch].drawn;
       }
       updateCounts();
-      toast("抽卡成功！本房间其他参与者也会同步看到。");
+      toast("抽卡成功！");
     }else{
       await refreshState();
       toast("这条支线的卡片已经全部抽完啦。");
